@@ -218,8 +218,8 @@
     position: fixed; inset: 0; width: 100%; height: 100%;
     z-index: 10; pointer-events: none; display: none;
   }
-  .snow-toggle { gap: 5px; }
-  .snow-toggle svg { width: 14px; height: 14px; flex: none; }
+  .snow-toggle { gap: 0; min-width: 34px; justify-content: center; }
+  .snow-toggle svg { width: 16px; height: 16px; flex: none; }
   .snow-toggle[aria-pressed="true"] {
     color: #fff;
     background: linear-gradient(180deg, rgba(255,255,255,.25), rgba(255,255,255,.09));
@@ -642,8 +642,8 @@
     }
     .tab svg { width: 10px; height: 10px; }
     .lang-btn .caret { width: 8px; height: 8px; }
-    .snow-toggle { gap: 3px; }
-    .snow-toggle svg { width: 11px; height: 11px; }
+    .snow-toggle { gap: 0; min-width: 30px; justify-content: center; }
+    .snow-toggle svg { width: 14px; height: 14px; }
   }
   @media (max-width: 400px) {
     .tabs { gap: 1px; }
@@ -701,9 +701,8 @@
         <span id="lang-label">ENG</span>
         <svg class="caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg>
       </button>
-      <button class="tab snow-toggle" id="snow-toggle" type="button" aria-pressed="false" data-t-aria="snowOffAria">
+      <button class="tab snow-toggle" id="snow-toggle" type="button" aria-pressed="false" data-t-aria="snowOffAria" aria-label="Turn snowfall on" title="Snowfall">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M4 7l16 10M20 7 4 17M8 3l4 3 4-3M8 21l4-3 4 3M3 10l1-4 4 1M21 10l-1-4-4 1M3 14l1 4 4-1M21 14l-1 4-4-1"/></svg>
-        <span id="snow-label">Snow: Off</span>
       </button>
       <a class="tab active" id="tab-home" href="#top" aria-current="page" data-t="home">Home</a>
       <a class="tab" id="tab-demo" href="#demo" data-t="demoTab">Demo version</a>
@@ -1232,7 +1231,6 @@
     var snowCanvas = document.getElementById('snow-canvas');
     var snowCtx = snowCanvas.getContext('2d');
     var snowButton = document.getElementById('snow-toggle');
-    var snowLabel = document.getElementById('snow-label');
     var snowflakes = [];
     var snowFrame = 0;
     var snowEnabled = false;
@@ -1266,7 +1264,6 @@
     }
 
     function updateSnowControl() {
-      snowLabel.textContent = t(snowEnabled ? 'snowOn' : 'snowOff');
       snowButton.setAttribute('aria-pressed', snowEnabled ? 'true' : 'false');
       snowButton.setAttribute('aria-label', t(snowEnabled ? 'snowOnAria' : 'snowOffAria'));
     }
