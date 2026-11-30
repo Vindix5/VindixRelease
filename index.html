@@ -214,6 +214,18 @@
   .lang-btn .caret { width: 9px; height: 9px; opacity: .8; transition: transform .2s; }
   .lang-btn[aria-expanded="true"] .caret { transform: rotate(180deg); }
   .lang-btn[aria-expanded="true"] { color: #fff; }
+  #snow-canvas {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    z-index: 10; pointer-events: none; display: none;
+  }
+  .snow-toggle { gap: 5px; }
+  .snow-toggle svg { width: 14px; height: 14px; flex: none; }
+  .snow-toggle[aria-pressed="true"] {
+    color: #fff;
+    background: linear-gradient(180deg, rgba(255,255,255,.25), rgba(255,255,255,.09));
+    box-shadow: inset 0 1px 1px rgba(255,255,255,.42), inset 0 -1px 1px rgba(255,255,255,.12);
+  }
+  .snow-toggle:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
   .langmenu {
     --r: 22px;
     position: fixed;
@@ -620,6 +632,8 @@
     .tab { --tab-px: 9px; --tab-fs: 13px; padding-top: 9px; padding-bottom: 9px; gap: 3px; }
     .tab svg { width: 10px; height: 10px; }
     .lang-btn .caret { width: 8px; height: 8px; }
+    .snow-toggle { gap: 3px; }
+    .snow-toggle svg { width: 11px; height: 11px; }
   }
   @media (max-width: 400px) { .tab { --tab-px: 7px; --tab-fs: 12.5px; } }
   @media (max-width: 350px) {
@@ -630,11 +644,14 @@
     .tab { --tab-px: 4px; --tab-fs: 11.5px; gap: 2px; }
     .tab svg { width: 9px; height: 9px; }
     .lang-btn .caret { width: 7px; height: 7px; }
+    .snow-toggle { gap: 2px; }
+    .snow-toggle svg { width: 9px; height: 9px; }
   }
   @media (max-width: 310px) {
     .unit { padding: 0 6px; }
     .num { font-size: 24px; }
     .tab { --tab-px: 3px; --tab-fs: 11px; }
+    .snow-toggle { --tab-px: 3px; --tab-fs: 10px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -655,6 +672,8 @@
   </video>
 </div>
 
+<canvas id="snow-canvas" aria-hidden="true"></canvas>
+
 <header class="top">
   <nav class="bar glass" aria-label="Main" data-t-aria="navLabel">
     <a class="brand" href="#top">
@@ -667,6 +686,10 @@
         <svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg>
         <span id="lang-label">ENG</span>
         <svg class="caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg>
+      </button>
+      <button class="tab snow-toggle" id="snow-toggle" type="button" aria-pressed="false" data-t-aria="snowOffAria">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M4 7l16 10M20 7 4 17M8 3l4 3 4-3M8 21l4-3 4 3M3 10l1-4 4 1M21 10l-1-4-4 1M3 14l1 4 4-1M21 14l-1 4-4-1"/></svg>
+        <span id="snow-label">Snow: Off</span>
       </button>
       <a class="tab active" id="tab-home" href="#top" aria-current="page" data-t="home">Home</a>
       <a class="tab" id="tab-demo" href="#demo" data-t="demoTab">Demo version</a>
@@ -774,6 +797,7 @@
         title: 'Friday Night Funkin’ Vs Vindix — The wait is over',
         desc: 'Friday Night Funkin’ Vs Vindix is back. Play the 0.1.1 demo now and count down to the 0.1.2 release.',
         navLabel: 'Main', langLabel: 'Language', home: 'Home', demoTab: 'Demo version', songs: 'Songs',
+        snowOn: 'Snow: On', snowOff: 'Snow: Off', snowOnAria: 'Turn snowfall off', snowOffAria: 'Turn snowfall on',
         heading: 'The wait is over\u00a0— Vindix is back!',
         logoAlt: 'Friday Night Funkin’ Vs Vindix logo',
         galleryLabel: 'Game screenshots', prev: 'Previous screenshot', next: 'Next screenshot', shotN: 'Screenshot {n}',
@@ -804,6 +828,7 @@
         title: 'Friday Night Funkin’ Vs Vindix — Ожидание закончилось',
         desc: 'Friday Night Funkin’ Vs Vindix возвращается. Поиграйте в демо 0.1.1 уже сейчас и отсчитывайте время до релиза 0.1.2.',
         navLabel: 'Главное меню', langLabel: 'Язык', home: 'Главная', demoTab: 'Демо-версия', songs: 'Песни',
+        snowOn: 'Снег: Вкл.', snowOff: 'Снег: Выкл.', snowOnAria: 'Выключить снег', snowOffAria: 'Включить снег',
         heading: 'Ожидание закончилось\u00a0— Vindix вернулся!',
         logoAlt: 'Логотип Friday Night Funkin’ Vs Vindix',
         galleryLabel: 'Скриншоты игры', prev: 'Предыдущий скриншот', next: 'Следующий скриншот', shotN: 'Скриншот {n}',
@@ -834,6 +859,7 @@
         title: 'Friday Night Funkin’ Vs Vindix — 待ち時間は終わりました',
         desc: 'Friday Night Funkin’ Vs Vindix が帰ってくる。0.1.1のデモを今すぐ遊んで、0.1.2のリリースまでカウントダウン。',
         navLabel: 'メインメニュー', langLabel: '言語', home: 'ホーム', demoTab: 'デモ版', songs: '楽曲',
+        snowOn: '雪：オン', snowOff: '雪：オフ', snowOnAria: '降雪をオフにする', snowOffAria: '降雪をオンにする',
         heading: 'お待たせしました — Vindixが帰ってきた！',
         logoAlt: 'Friday Night Funkin’ Vs Vindix のロゴ',
         galleryLabel: 'ゲームのスクリーンショット', prev: '前のスクリーンショット', next: '次のスクリーンショット', shotN: 'スクリーンショット {n}',
@@ -1142,7 +1168,7 @@
       refreshCountdownText();
       labelDots();
       placeLens();
-      if (snowButton) updateSnowButton();
+      if (snowLabel) updateSnowControl();
       if (save) { try { localStorage.setItem('vindix-lang', code); } catch (e) {} }
     }
 
@@ -1184,6 +1210,105 @@
     var saved = 'en';
     try { saved = localStorage.getItem('vindix-lang') || 'en'; } catch (e) {}
     setLang(saved, false);
+
+    /* ---------- Optional snowfall ---------- */
+    var snowCanvas = document.getElementById('snow-canvas');
+    var snowCtx = snowCanvas.getContext('2d');
+    var snowButton = document.getElementById('snow-toggle');
+    var snowLabel = document.getElementById('snow-label');
+    var snowflakes = [];
+    var snowFrame = 0;
+    var snowEnabled = false;
+    var snowW = 0, snowH = 0, snowDpr = 1, lastSnowTime = 0;
+
+    function makeFlake(randomY) {
+      return {
+        x: Math.random() * snowW,
+        y: randomY ? Math.random() * snowH : -12 - Math.random() * 24,
+        r: 0.8 + Math.random() * 2.1,
+        speed: 28 + Math.random() * 62,
+        drift: (Math.random() - 0.5) * 17,
+        sway: Math.random() * Math.PI * 2,
+        swaySpeed: 0.5 + Math.random() * 1.1,
+        alpha: 0.32 + Math.random() * 0.58
+      };
+    }
+
+    function resizeSnow() {
+      snowW = window.innerWidth;
+      snowH = window.innerHeight;
+      snowDpr = Math.min(window.devicePixelRatio || 1, 2);
+      snowCanvas.width = Math.round(snowW * snowDpr);
+      snowCanvas.height = Math.round(snowH * snowDpr);
+      snowCanvas.style.width = snowW + 'px';
+      snowCanvas.style.height = snowH + 'px';
+      snowCtx.setTransform(snowDpr, 0, 0, snowDpr, 0, 0);
+      var count = Math.min(115, Math.max(35, Math.round(snowW * snowH / 10500)));
+      while (snowflakes.length < count) snowflakes.push(makeFlake(true));
+      if (snowflakes.length > count) snowflakes.length = count;
+    }
+
+    function updateSnowControl() {
+      snowLabel.textContent = t(snowEnabled ? 'snowOn' : 'snowOff');
+      snowButton.setAttribute('aria-pressed', snowEnabled ? 'true' : 'false');
+      snowButton.setAttribute('aria-label', t(snowEnabled ? 'snowOnAria' : 'snowOffAria'));
+    }
+
+    function snowTick(now) {
+      if (!snowEnabled || document.hidden) { snowFrame = 0; return; }
+      var dt = lastSnowTime ? Math.min((now - lastSnowTime) / 1000, 0.05) : 0.016;
+      lastSnowTime = now;
+      snowCtx.clearRect(0, 0, snowW, snowH);
+      for (var i = 0; i < snowflakes.length; i++) {
+        var f = snowflakes[i];
+        f.sway += f.swaySpeed * dt;
+        f.x += (f.drift + Math.sin(f.sway) * 8) * dt;
+        f.y += f.speed * dt;
+        if (f.y > snowH + 14) { snowflakes[i] = makeFlake(false); continue; }
+        if (f.x < -12) f.x = snowW + 10;
+        if (f.x > snowW + 12) f.x = -10;
+        snowCtx.beginPath();
+        snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        snowCtx.fillStyle = 'rgba(255,255,255,' + f.alpha + ')';
+        snowCtx.fill();
+      }
+      snowFrame = window.requestAnimationFrame(snowTick);
+    }
+
+    function setSnow(enabled, persist) {
+      snowEnabled = !!enabled;
+      snowCanvas.style.display = snowEnabled ? 'block' : 'none';
+      if (snowEnabled) {
+        if (!snowW || !snowH) resizeSnow();
+        lastSnowTime = 0;
+        if (!document.hidden && !snowFrame) snowFrame = window.requestAnimationFrame(snowTick);
+      } else {
+        if (snowFrame) window.cancelAnimationFrame(snowFrame);
+        snowFrame = 0;
+        lastSnowTime = 0;
+        snowCtx.clearRect(0, 0, snowW, snowH);
+      }
+      updateSnowControl();
+      if (persist) { try { localStorage.setItem('vindix-snow', snowEnabled ? 'on' : 'off'); } catch (e) {} }
+    }
+
+    resizeSnow();
+    snowButton.addEventListener('click', function () { setSnow(!snowEnabled, true); });
+    window.addEventListener('resize', function () { if (snowEnabled) resizeSnow(); }, { passive: true });
+    document.addEventListener('visibilitychange', function () {
+      if (!snowEnabled) return;
+      if (document.hidden) {
+        if (snowFrame) window.cancelAnimationFrame(snowFrame);
+        snowFrame = 0;
+        lastSnowTime = 0;
+      } else if (!snowFrame) {
+        snowFrame = window.requestAnimationFrame(snowTick);
+      }
+    });
+    var savedSnow = 'off';
+    try { savedSnow = localStorage.getItem('vindix-snow') || 'off'; } catch (e) {}
+    // Reduced-motion users start with snowfall off, but can still enable it manually.
+    setSnow(savedSnow === 'on' && !reduce, false);
   })();
 </script>
 </body>
