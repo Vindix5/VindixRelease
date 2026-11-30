@@ -625,23 +625,37 @@
   /* phones: the nav stays on one row, everything shrinks together, nothing leaves the screen */
   @media (max-width: 460px) {
     .top { padding: 10px 8px 0; }
-    .bar { gap: 6px; padding: 5px 6px; flex-wrap: wrap; justify-content: center; }
+    /* Stack the brand and a wrapping tab group instead of squeezing the nav off-screen. */
+    .bar { gap: 6px; padding: 6px; flex-direction: column; align-items: stretch; }
+    .brand { align-self: center; }
     .badge { width: 34px; height: 34px; }
     .badge img { width: 26px; height: 26px; }
-    .tabs { padding: 3px; gap: 1px; }
-    .tab { --tab-px: 9px; --tab-fs: 13px; padding-top: 9px; padding-bottom: 9px; gap: 3px; }
+    .tabs {
+      width: 100%; max-width: 100%; min-width: 0;
+      padding: 3px; gap: 2px; flex-wrap: wrap;
+      justify-content: center; border-radius: 20px;
+    }
+    .tab {
+      flex: 1 1 auto; justify-content: center; min-width: 0;
+      --tab-px: 7px; --tab-fs: clamp(10px, 2.8vw, 12.5px);
+      padding: 9px var(--tab-px); gap: 3px;
+    }
     .tab svg { width: 10px; height: 10px; }
     .lang-btn .caret { width: 8px; height: 8px; }
     .snow-toggle { gap: 3px; }
     .snow-toggle svg { width: 11px; height: 11px; }
   }
-  @media (max-width: 400px) { .tab { --tab-px: 7px; --tab-fs: 12.5px; } }
+  @media (max-width: 400px) {
+    .tabs { gap: 1px; }
+    .tab { --tab-px: 5px; --tab-fs: 11px; }
+  }
   @media (max-width: 350px) {
     .top { padding: 8px 6px 0; }
-    .bar { gap: 3px; padding: 4px 5px; }
-    .badge { width: 28px; height: 28px; }
-    .badge img { width: 21px; height: 21px; }
-    .tab { --tab-px: 4px; --tab-fs: 11.5px; gap: 2px; }
+    .bar { gap: 4px; padding: 5px; }
+    .badge { width: 30px; height: 30px; }
+    .badge img { width: 22px; height: 22px; }
+    .tabs { border-radius: 17px; }
+    .tab { --tab-px: 3px; --tab-fs: 10px; gap: 2px; padding-top: 8px; padding-bottom: 8px; }
     .tab svg { width: 9px; height: 9px; }
     .lang-btn .caret { width: 7px; height: 7px; }
     .snow-toggle { gap: 2px; }
@@ -1121,6 +1135,9 @@
       var el = current === 'demo' ? tabDemo : tabHome;
       lens.style.opacity = '1';
       lens.style.width = el.offsetWidth + 'px';
+      lens.style.top = el.offsetTop + 'px';
+      lens.style.height = el.offsetHeight + 'px';
+      lens.style.bottom = 'auto';
       lens.style.transform = 'translateX(' + el.offsetLeft + 'px)';
     }
     function setActive(key) {
